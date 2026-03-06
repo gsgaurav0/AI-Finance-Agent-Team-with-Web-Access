@@ -3,6 +3,7 @@ from agno.team import Team
 from agno.models.openai import OpenAIChat
 from agno.db.sqlite import SqliteDb
 from agno.tools.duckduckgo import DuckDuckGoTools
+from agno.tools.tavily import TavilyTools
 from agno.tools.yfinance import YFinanceTools
 from agno.os import AgentOS
 
@@ -13,7 +14,7 @@ web_agent = Agent(
     name="Web Agent",
     role="Search the web for information",
     model=OpenAIChat(id="gpt-4o"),
-    tools=[DuckDuckGoTools()],
+    tools=[DuckDuckGoTools(), TavilyTools()],  # TAVILY_API_KEY env var required for TavilyTools
     db=db,
     add_history_to_context=True,
     markdown=True,

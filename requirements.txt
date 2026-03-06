@@ -1,5 +1,6 @@
 openai
 agno>=2.2.10
 duckduckgo-search
+tavily-python
 yfinance
 sqlalchemy
